@@ -2,7 +2,7 @@
 """Build local, offline-safe assets for the Beyond the Visible site.
 
 Creates:
-  assets/img/team/*.webp          abstract portrait placeholders (900x1200)
+  assets/img/team/*.webp          neutral placeholders for missing portraits (900x1200)
   assets/img/qr-github-pages.png  QR code for the public GitHub Pages URL
 
 Requirements: Pillow, qrcode (pip install pillow qrcode).
@@ -22,15 +22,11 @@ QR_URL = "https://bashligh.github.io/Astronomy_club/"
 PORTRAIT_W, PORTRAIT_H = 900, 1200
 
 # (filename, base hue in degrees) — deliberately abstract: no invented faces.
+# Only members without a real photograph are listed here; running this script
+# must never overwrite the portrait files supplied by the association.
 MEMBERS = [
-    ("hanieh-habibi.webp", 218),
-    ("narges-jahanbakhsh.webp", 258),
-    ("amirsalar-seham-pour.webp", 196),
-    ("member-04.webp", 232),
-    ("member-05.webp", 276),
-    ("member-06.webp", 204),
-    ("member-07.webp", 248),
-    ("member-08.webp", 222),
+    ("mohammadreza-mansouri.webp", 276),
+    ("yasamin-pourmonchi.webp", 204),
 ]
 
 

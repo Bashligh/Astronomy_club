@@ -46,24 +46,23 @@ js/starfield.js         restrained hero starfield (pauses off-screen)
 assets/img/             imagery; team portraits in assets/img/team/
 assets/img/qr-github-pages.png
 assets/fonts/           Space Grotesk, IBM Plex Mono, Vazirmatn (woff2)
-scripts/build-assets.py regenerates the portrait placeholders and QR code
+scripts/build-assets.py regenerates the neutral portraits and QR code
 ```
 
 ## Statistics
 
-Seven statistics live in `SITE.stats` in `js/content.js`:
+Six statistics live in `SITE.stats` in `js/content.js`:
 
-| id | English label | Persian label | Value | Status |
-| --- | --- | --- | --- | --- |
-| `members` | Total Members | اعضای کانون | 8 | **Confirmed** |
-| `workshops` | Workshops Held | کارگاه‌های برگزارشده | 14 | Provisional |
-| `observations` | Observation Sessions | جلسات رصد | 32 | Provisional |
-| `scientificEvents` | Scientific Events | رویدادهای علمی | 9 | Provisional |
-| `educationalPrograms` | Educational Programs | برنامه‌های آموزشی | 6 | Provisional |
-| `collaborativeProjects` | Collaborative Projects | پروژه‌های مشارکتی | 4 | Provisional |
-| `outreach` | Public Outreach Activities | فعالیت‌های ترویجی | 11 | Provisional |
+| id | English label | Persian label | Value |
+| --- | --- | --- | --- |
+| `generalAssembly` | General Assembly Members | اعضای مجمع عمومی | 253 |
+| `activeMembers` | Active Members | اعضای فعال | 40 |
+| `observations` | Observation Sessions | جلسات رصد | 7 |
+| `educationalPrograms` | Educational Programs | برنامه‌های آموزشی | 5 |
+| `collaborativeProjects` | Collaborative Projects | پروژه‌های مشارکتی | 12 |
+| `outreach` | Outreach Activities | فعالیت‌های ترویجی | 20 |
 
-Change a `value` to update the number; change `confirmed` to `true` once a count is verified. Only the membership count is confirmed — **all other figures are realistic placeholders that must be replaced with actual activity data.** The labels are in `SITE.i18n` under `stats.*`.
+Change a `value` to update the number. The labels are in `SITE.i18n` under `stats.*`.
 
 Numbers animate from zero the first time the section is scrolled into view, once per page visit, and are skipped for `prefers-reduced-motion`. Persian digits are produced with `Intl.NumberFormat('fa-IR')`.
 
@@ -73,13 +72,13 @@ Numbers animate from zero the first time the section is scrolled into view, once
 
 ```js
 links: {
-  telegram:  { url: null, handle: null },
-  instagram: { url: null, handle: null },
-  join:      { url: null }
+  telegram:  { url: 'https://t.me/Sums_Astronomy', handle: null },
+  instagram: { url: 'https://www.instagram.com/Sums_Astronomy/', handle: '@Sums_Astronomy' },
+  join:      { url: 'https://sums.porsline.ir/s/sums-kanoon' }
 }
 ```
 
-Set `url` to the real address when it is known; the card becomes a working link that opens in a new tab, and `handle` (optional) replaces the "Open link" caption. While `url` is `null` the card is clearly labelled "Address to be announced" and has no `href`, so nothing is clickable or broken.
+Each card opens in a new tab with `rel="noopener noreferrer"`. The optional `handle` is shown beneath the label (used for the Instagram username). Setting a `url` back to `null` removes the `href` so nothing is clickable or broken.
 
 ## Team images
 
@@ -87,18 +86,17 @@ Portraits are read from `assets/img/team/` by fixed filename. To replace one, ov
 
 | File | Member | Role |
 | --- | --- | --- |
-| `hanieh-habibi.webp` | هانیه حبیبی (Hanieh Habibi) | دبیر کانون / Association Secretary |
+| `hanieh-arefi-far.webp` | هانیه عارفی‌فر (Hanieh Arefi-Far) | دبیر کانون / Association Secretary |
 | `narges-jahanbakhsh.webp` | نرگس جهانبخش (Narges Jahanbakhsh) | نائب دبیر کانون / Deputy Secretary |
-| `amirsalar-seham-pour.webp` | امیرسالار سهام‌پور (Amirsalar Sehampour) | عضو شورای مرکزی / Central Council Member |
-| `member-04.webp` | Placeholder | Placeholder |
-| `member-05.webp` | Placeholder | Placeholder |
-| `member-06.webp` | Placeholder | Placeholder |
-| `member-07.webp` | Placeholder | Placeholder |
-| `member-08.webp` | Placeholder | Placeholder |
+| `amirsalar-seham-pour.webp` | امیرسالار سهام‌پور (Amirsalar Sehampour) | پشتیبانی و منابع انسانی / Support & Human Resources |
+| `anahita-ansari.webp` | آناهیتا انصاری (Anahita Ansari) | دبیر بخش علمی / Scientific Affairs Secretary |
+| `mohammadreza-mansouri.webp` | محمدرضا منصوری (Mohammadreza Mansouri) | دبیر روابط عمومی / Public Relations Secretary |
+| `yasamin-pourmonchi.webp` | یاسمین پورمنشی (Yasamin Pourmonshi) | طراح و گرافیست / Designer & Graphic Artist |
 
-- Format: **WebP** (the markup requests `.webp`). JPG/PNG must be converted first, e.g. `cwebp photo.jpg -o assets/img/team/hanieh-habibi.webp`.
+- Format: **WebP** (the markup requests `.webp`). JPG/PNG must be converted first, e.g. `cwebp photo.jpg -o assets/img/team/hanieh-arefi-far.webp`.
 - Recommended size: **900 × 1200 px**, portrait **3:4**. Larger images are cropped by `object-fit: cover`; keep the face in the upper third (the crop is anchored at 28% from the top).
-- Names, roles and placeholder status are edited in `SITE.team` in `js/content.js`; the five placeholder cards show a "Portrait placeholder" badge until replaced and described.
+- Names and roles are edited in `SITE.team` in `js/content.js`; each member has one portrait file, so replacing a photo never requires a code change.
+- Mohammadreza Mansouri and Yasamin Pourmonshi still use neutral abstract placeholders; no photographs were supplied for them. `scripts/build-assets.py` only regenerates these two placeholders and will not overwrite real portraits.
 
 ## QR code
 
@@ -111,22 +109,15 @@ Portraits are read from `assets/img/team/` by fixed filename. To replace one, ov
 
 The News section is preserved in `index.html` (`#news`) but disabled: `SITE.features.news = false`. While off, the section stays hidden and its navigation entries are removed from the DOM. Set the flag to `true` to restore the section and menu links. News copy is already bilingual under `news.*`.
 
-## Content placeholders — replace before the event
+## Content still to supply
 
-| Where | What to replace |
+| Where | What to add |
 | --- | --- |
-| Statistics | Six provisional counts (see table above) |
-| Events (`.event-item__meta`) | Confirmed dates / status for each activity |
-| Event captions | Actual session locations and dates |
-| Projects | Confirmed projects, achievements and status |
-| What's Next phases | Terms, milestone wording and the proposed sequence |
-| Team cards 04–08 | Names, portraits and positions |
-| Social links | Telegram, Instagram and membership URLs |
-| Footer edition | Year / academic year if it changes |
+| Team portraits | Member photographs, if the association prefers them to the neutral graphics |
 
 ## Imagery and credits
 
-Images come from NASA, ESA and NOIRLab. NASA imagery is public domain; ESO and NOIRLab imagery is CC BY 4.0 and is credited in the footer under "Image credits & sources". Team portraits are generated placeholder graphics and must be replaced with photographs supplied by the members.
+Images come from NASA, ESA and NOIRLab. NASA imagery is public domain; ESO and NOIRLab imagery is CC BY 4.0 and is credited in the footer under "Image credits & sources". Team portraits are neutral generated graphics used until member photographs are supplied.
 
 If images are replaced, update the credits list and keep licence attribution intact (it is a `<details>` block in the footer).
 
