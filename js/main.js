@@ -15,7 +15,7 @@
   const sectionIds = ['about', 'fields', 'numbers', 'events', 'projects', 'roadmap', 'team', 'news', 'join'];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
-    .filter(Boolean);
+    .filter((section) => section && !section.hidden);
 
   /* ---------------------------------------------------------------- scroll */
   let ticking = false;
@@ -83,6 +83,18 @@
   const eventCaption = document.getElementById('eventCaption');
   const eventIndex = document.getElementById('eventMediaIndex');
 
+  function captionFor(button) {
+    if (!button) return '';
+    const key = button.getAttribute('data-caption-key');
+    if (key && window.SITE && typeof window.SITE.t === 'function') return window.SITE.t(key);
+    return button.getAttribute('data-caption') || '';
+  }
+
+  function refreshEventCaption(index) {
+    const button = eventButtons[index];
+    if (eventCaption && button) eventCaption.textContent = captionFor(button);
+  }
+
   function selectEvent(index, moveFocus) {
     if (!eventButtons.length) return;
     const safeIndex = ((index % eventButtons.length) + eventButtons.length) % eventButtons.length;
@@ -98,12 +110,13 @@
     });
 
     const btn = eventButtons[safeIndex];
-    if (eventCaption) {
-      eventCaption.textContent = btn.getAttribute('data-caption') || '';
-    }
+    refreshEventCaption(safeIndex);
     if (eventIndex) {
-      eventIndex.textContent = String(safeIndex + 1).padStart(2, '0') + ' / ' +
+      const label = String(safeIndex + 1).padStart(2, '0') + ' / ' +
         String(eventButtons.length).padStart(2, '0');
+      eventIndex.textContent = window.SITE && typeof window.SITE.digits === 'function'
+        ? window.SITE.digits(label)
+        : label;
     }
 
     if (moveFocus) btn.focus();
@@ -137,7 +150,7 @@
       document.body.classList.add('is-locked');
       window.requestAnimationFrame(() => {
         menu.classList.add('is-open');
-        const firstLink = menu.querySelector('a');
+        const firstLink = menu.querySelector('a:not([hidden])');
         if (firstLink) firstLink.focus();
       });
     } else {
@@ -158,7 +171,7 @@
       setMenu(menu.hidden);
     });
 
-    menu.querySelectorAll('a').forEach((link) => {
+    Array.from(menu.querySelectorAll('a')).forEach((link) => {
       link.addEventListener('click', () => setMenu(false, false));
     });
 
@@ -171,7 +184,7 @@
       }
 
       if (event.key !== 'Tab') return;
-      const focusables = [menuBtn].concat(Array.from(menu.querySelectorAll('a')));
+      const focusables = [menuBtn].concat(Array.from(menu.querySelectorAll('a:not([hidden])')));
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
 
@@ -210,15 +223,33 @@
   if (fullscreenBtn) {
     fullscreenBtn.addEventListener('click', toggleFullscreen);
 
-    document.addEventListener('fullscreenchange', () => {
+    function labelFullscreen() {
       const active = Boolean(document.fullscreenElement);
-      fullscreenBtn.setAttribute(
-        'aria-label',
-        active ? 'Exit fullscreen presentation mode' : 'Enter fullscreen presentation mode'
-      );
-      fullscreenBtn.title = active ? 'Exit fullscreen (F)' : 'Fullscreen (F)';
-    });
+      const key = active ? 'a11y.fullscreenExit' : 'a11y.fullscreen';
+      const label = window.SITE && typeof window.SITE.t === 'function'
+        ? window.SITE.t(key)
+        : (active ? 'Exit fullscreen presentation mode' : 'Enter fullscreen presentation mode');
+      fullscreenBtn.setAttribute('aria-label', label);
+      fullscreenBtn.title = label;
+    }
+
+    document.addEventListener('fullscreenchange', labelFullscreen);
+    window.addEventListener('site:language', labelFullscreen);
+    labelFullscreen();
   }
+
+  /* Re-render language-dependent media captions after a switch. */
+  window.addEventListener('site:language', () => {
+    const activeButton = eventButtons.findIndex((btn) => btn.classList.contains('is-active'));
+    refreshEventCaption(activeButton < 0 ? 0 : activeButton);
+    if (eventIndex && activeButton >= 0) {
+      const label = String(activeButton + 1).padStart(2, '0') + ' / ' +
+        String(eventButtons.length).padStart(2, '0');
+      eventIndex.textContent = window.SITE && typeof window.SITE.digits === 'function'
+        ? window.SITE.digits(label)
+        : label;
+    }
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key.toLowerCase() !== 'f' || event.metaKey || event.ctrlKey || event.altKey) return;
