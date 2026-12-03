@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astronomy Association — Beyond the Visible</title>
+  <meta name="description" content="A presentation for the University Astronomy Association: a journey through observation, astrophysics, planetary science and cosmology.">
+  <meta name="theme-color" content="#070B19">
+  <meta property="og:title" content="Astronomy Association — Beyond the Visible">
+  <meta property="og:description" content="We are explorers of the cosmos. Look up. Think deeper. Explore further.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script src="js/starfield.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Astronomy Association — back to the top">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.4" transform="rotate(-24 16 16)" fill="none" stroke="currentColor" stroke-width="1"/>
+          <ellipse cx="16" cy="16" rx="14" ry="5.4" transform="rotate(38 16 16)" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"/>
+          <circle cx="27.2" cy="10.4" r="1.15" fill="currentColor"/>
+        </svg>
+        <span class="brand__type">
+          <span class="brand__name">Astronomy Association</span>
+          <span class="brand__sub">University · <span class="is-placeholder">name to be supplied</span></span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Presentation sections">
+        <a href="#about" data-nav><span class="site-nav__num">02</span>About</a>
+        <a href="#fields" data-nav><span class="site-nav__num">03</span>Fields</a>
+        <a href="#numbers" data-nav><span class="site-nav__num">04</span>Numbers</a>
+        <a href="#events" data-nav><span class="site-nav__num">05</span>Events</a>
+        <a href="#projects" data-nav><span class="site-nav__num">06</span>Projects</a>
+        <a href="#roadmap" data-nav><span class="site-nav__num">07</span>Roadmap</a>
+        <a href="#team" data-nav><span class="site-nav__num">08</span>Team</a>
+        <a href="#news" data-nav><span class="site-nav__num">09</span>News</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-join" href="#join">Join us</a>
+        <button class="icon-btn" id="fullscreenBtn" type="button" aria-label="Enter fullscreen presentation mode" title="Fullscreen (F)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </button>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-btn__label">Menu</span>
+          <span class="menu-btn__bars" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <nav class="mobile-menu__nav" aria-label="Presentation sections, mobile">
+      <a href="#about"><span>02</span>About</a>
+      <a href="#fields"><span>03</span>Areas of interest</a>
+      <a href="#numbers"><span>04</span>By the numbers</a>
+      <a href="#events"><span>05</span>Events &amp; activities</a>
+      <a href="#projects"><span>06</span>Projects</a>
+      <a href="#roadmap"><span>07</span>Roadmap</a>
+      <a href="#team"><span>08</span>Team</a>
+      <a href="#news"><span>09</span>News</a>
+      <a href="#join"><span>10</span>Join the association</a>
+    </nav>
+    <p class="mobile-menu__foot">Look up. Think deeper. Explore further.</p>
+  </div>
+
+  <main id="main">
+    <!-- 01 · HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__bg" data-parallax>
+        <img src="assets/img/hero-carina.jpg" width="2000" height="1125" fetchpriority="high" decoding="async"
+             alt="Infrared view of the Cosmic Cliffs in the Carina Nebula: towering clouds of gas and dust lit by young stars, with deep blue star fields above.">
+      </div>
+      <canvas class="hero__stars" id="starfield" aria-hidden="true"></canvas>
+      <div class="hero__scrim" aria-hidden="true"></div>
+
+      <div class="hero__frame">
+        <div class="hero__aside" aria-hidden="true">
+          <span class="hero__aside-line"></span>
+          <span class="hero__coord">RA 10h 45m 08s<br>DEC −59° 52′ 04″</span>
+          <span class="hero__aside-label">NGC 3372 · Carina</span>
+        </div>
+
+        <div class="hero__content">
+          <p class="eyebrow">
+            <span class="eyebrow__rule" aria-hidden="true"></span>
+            University Astronomy Association <span class="eyebrow__sep">/</span> <span class="is-placeholder">university name</span>
+          </p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="hero__line"><span>We are</span></span>
+            <span class="hero__line"><span>explorers</span></span>
+            <span class="hero__line"><span>of the cosmos.</span></span>
+          </h1>
+          <p class="hero__lead">Bringing curious minds together to explore the universe, understand its mysteries, and discover our place among the stars.</p>
+        </div>
+
+        <div class="hero__foot">
+          <p class="hero__slogan">Look up. Think deeper. Explore further.</p>
+          <a class="hero__scroll" href="#about">
+            <span>Begin the expedition</span>
+            <span class="hero__scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+      <p class="hero__index" aria-hidden="true">01 <span>/</span> 10</p>
+    </section>
+
+    <!-- 02 · ABOUT -->
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__text">
+          <p class="kicker" data-reveal><span class="kicker__num">02</span> About the association</p>
+          <h2 id="about-title" data-reveal>Everything begins<br>with a question.</h2>
+          <p class="lead" data-reveal>The Astronomy Association is a student community for those who have looked up and wanted to know more.</p>
+          <p data-reveal>We bring together students from across the university to observe the night sky, read the science behind it, and share what we find. Our work is educational and scientific: telescope sessions, workshops, talks and collaborative projects that turn curiosity into understanding.</p>
+          <p data-reveal>No prior expertise is required. What matters is the willingness to ask, to measure carefully, to be wrong — and to look again.</p>
+
+          <ul class="principles" data-reveal>
+            <li>
+              <span class="principles__num">01</span>
+              <span class="principles__body"><strong>Observation</strong><span>We begin with the sky itself.</span></span>
+            </li>
+            <li>
+              <span class="principles__num">02</span>
+              <span class="principles__body"><strong>Rigour</strong><span>We follow the evidence, not the assumption.</span></span>
+            </li>
+            <li>
+              <span class="principles__num">03</span>
+              <span class="principles__body"><strong>Openness</strong><span>We share what we learn.</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <figure class="about__figure" data-reveal>
+          <div class="about__media">
+            <img src="assets/img/about-vlt.jpg" width="1200" height="1500" loading="lazy" decoding="async"
+                 alt="A laser guide star beam rises from the Very Large Telescope array at Paranal into the Milky Way.">
+            <span class="figure-tag">Laser guide star · UT4</span>
+          </div>
+          <figcaption>ESO Very Large Telescope · Cerro Paranal, Chile · 24°37′S 70°24′W</figcaption>
+        </figure>
+      </div>
+      <span class="section-rail" aria-hidden="true">Beyond the visible</span>
+    </section>
+
+    <!-- 03 · FIELDS -->
+    <section class="section fields" id="fields" aria-labelledby="fields-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker" data-reveal><span class="kicker__num">03</span> Areas of interest</p>
+          <h2 id="fields-title" data-reveal>Four directions<br>into the dark.</h2>
+          <p class="section-head__intro" data-reveal>Our interests run from the eyepiece to the edge of observable time. Each field is a different instrument for asking questions.</p>
+        </div>
+
+        <div class="fields-grid">
+          <article class="field field--observational" data-reveal>
+            <figure>
+              <img src="assets/img/field-observational.jpg" width="1100" height="1400" loading="lazy" decoding="async"
+                   alt="Stargazers under a green laser pointer beneath a star-filled sky during an astronomy camp.">
+              <figcaption>Night observation · Astro Camp, Kosovo</figcaption>
+            </figure>
+            <div class="field__text">
+              <p class="field__index">01</p>
+              <h3>Observational Astronomy</h3>
+              <p>Telescope observations, celestial objects, night-sky sessions and the patient craft of amateur astronomy.</p>
+            </div>
+          </article>
+
+          <article class="field field--astrophysics" data-reveal>
+            <div class="field__text">
+              <p class="field__index">02</p>
+              <h3>Astrophysics</h3>
+              <p>Stellar physics, black holes, galaxies and the physical processes that govern the universe.</p>
+            </div>
+            <figure>
+              <img src="assets/img/field-astrophysics.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                   alt="The Crab Nebula, a colourful expanding remnant of a supernova, imaged by Hubble.">
+              <figcaption>Messier 1 · Crab Nebula</figcaption>
+            </figure>
+          </article>
+
+          <article class="field field--planetary" data-reveal>
+            <figure>
+              <img src="assets/img/field-planetary.jpg" width="1600" height="900" loading="lazy" decoding="async"
+                   alt="Saturn and its rings photographed by Cassini during equinox, with the rings nearly edge-on.">
+              <figcaption>Saturn · Cassini</figcaption>
+            </figure>
+            <div class="field__text">
+              <p class="field__index">03</p>
+              <h3>Planetary Science</h3>
+              <p>Solar systems, planets, moons and exoplanets — worlds we can measure, compare and imagine.</p>
+            </div>
+          </article>
+
+          <article class="field field--cosmology" data-reveal>
+            <figure>
+              <img src="assets/img/field-cosmology.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                   alt="The Hubble Ultra Deep Field, showing thousands of distant galaxies of different colours and shapes.">
+              <figcaption>Hubble Ultra Deep Field</figcaption>
+            </figure>
+            <div class="field__text">
+              <p class="field__index">04</p>
+              <h3>Cosmology</h3>
+              <p>The origin, structure, evolution and large-scale properties of the universe.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · NUMBERS -->
+    <section class="section numbers" id="numbers" aria-labelledby="numbers-title">
+      <div class="container">
+        <div class="numbers__head">
+          <div>
+            <p class="kicker" data-reveal><span class="kicker__num">04</span> By the numbers</p>
+            <h2 id="numbers-title" data-reveal>Our Numbers</h2>
+          </div>
+          <p class="numbers__intro" data-reveal>A snapshot of the association's activity. Figures have not yet been supplied, so every count below is a placeholder.</p>
+        </div>
+
+        <div class="numbers-grid">
+          <article class="stat" data-reveal>
+            <p class="stat__index">01</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Members</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">02</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Workshops Held</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">03</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Placeholder Statistic 03</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">04</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Placeholder Statistic 04</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">05</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Placeholder Statistic 05</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">06</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Placeholder Statistic 06</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+          <article class="stat" data-reveal>
+            <p class="stat__index">07</p>
+            <p class="stat__value">XX</p>
+            <h3 class="stat__label">Placeholder Statistic 07</h3>
+            <p class="stat__note">Count pending</p>
+          </article>
+        </div>
+        <p class="note" data-reveal>All seven figures are reserved placeholders. Verified membership and activity counts will replace them before the presentation.</p>
+      </div>
+    </section>
+
+    <!-- 05 · EVENTS -->
+    <section class="section events" id="events" aria-labelledby="events-title">
+      <div class="container">
+        <div class="events__head">
+          <p class="kicker" data-reveal><span class="kicker__num">05</span> Events &amp; activities</p>
+          <h2 id="events-title" data-reveal>The programme.</h2>
+          <p class="events__intro" data-reveal>A recurring cycle of observation, learning and exchange — built for students, and open to the university community.</p>
+        </div>
+
+        <div class="events__layout">
+          <div class="events__media" data-reveal>
+            <figure class="events__figure">
+              <img class="events__img is-active" data-event-img="0" src="assets/img/event-stargazing.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The visitor center telescope dome at Kitt Peak, lit red beneath a star-filled Milky Way.">
+              <img class="events__img" data-event-img="1" src="assets/img/event-workshop.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The interior structure of a Very Large Telescope unit, with its mirrors and instrument platforms.">
+              <img class="events__img" data-event-img="2" src="assets/img/event-talks.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="The empty auditorium and dome of the ESO Supernova planetarium.">
+              <img class="events__img" data-event-img="3" src="assets/img/event-special.jpg" width="1400" height="1050" loading="lazy" decoding="async"
+                   alt="The black disc of the Moon surrounded by the white corona of a total solar eclipse.">
+              <img class="events__img" data-event-img="4" src="assets/img/event-education.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="Visitors gathered at the entrance of a Very Large Telescope unit beneath a deep blue sky.">
+            </figure>
+            <div class="events__caption-row">
+              <p class="events__caption" id="eventCaption">Kitt Peak Visitor Center · Arizona</p>
+              <p class="events__media-index" id="eventMediaIndex">01 / 05</p>
+            </div>
+          </div>
+
+          <div class="event-list" role="group" aria-label="Association activities">
+            <button class="event-item is-active" type="button" data-event="0" aria-pressed="true"
+                    data-caption="Kitt Peak Visitor Center · Arizona">
+              <span class="event-item__num">01</span>
+              <span class="event-item__body">
+                <span class="event-item__title">Stargazing Sessions</span>
+                <span class="event-item__desc">Guided nights at the telescope: finding constellations, tracking planets and learning the sky by looking at it.</span>
+              </span>
+              <span class="event-item__meta">Date TBA</span>
+            </button>
+            <button class="event-item" type="button" data-event="1" aria-pressed="false"
+                    data-caption="Unit Telescope · Paranal Observatory">
+              <span class="event-item__num">02</span>
+              <span class="event-item__body">
+                <span class="event-item__title">Astronomy Workshops</span>
+                <span class="event-item__desc">Practical sessions on optics, mounts, astrophotography and the tools of observation.</span>
+              </span>
+              <span class="event-item__meta">Date TBA</span>
+            </button>
+            <button class="event-item" type="button" data-event="2" aria-pressed="false"
+                    data-caption="Planetarium · ESO Supernova">
+              <span class="event-item__num">03</span>
+              <span class="event-item__body">
+                <span class="event-item__title">Scientific Talks</span>
+                <span class="event-item__desc">Lectures and informal discussions on current research, missions and open questions in astronomy.</span>
+              </span>
+              <span class="event-item__meta">Date TBA</span>
+            </button>
+            <button class="event-item" type="button" data-event="3" aria-pressed="false"
+                    data-caption="Total solar eclipse · 2017">
+              <span class="event-item__num">04</span>
+              <span class="event-item__body">
+                <span class="event-item__title">Special Astronomy Events</span>
+                <span class="event-item__desc">Eclipses, oppositions, meteor showers and other moments that reward a shared sky.</span>
+              </span>
+              <span class="event-item__meta">Date TBA</span>
+            </button>
+            <button class="event-item" type="button" data-event="4" aria-pressed="false"
+                    data-caption="VLT platform tour · Paranal">
+              <span class="event-item__num">05</span>
+              <span class="event-item__body">
+                <span class="event-item__title">Educational Programs</span>
+                <span class="event-item__desc">Outreach for students and the wider university community, built around curiosity and clear explanation.</span>
+              </span>
+              <span class="event-item__meta">Date TBA</span>
+            </button>
+          </div>
+        </div>
+        <p class="note" data-reveal>Placeholder programme. Dates, locations and confirmed activities will be supplied by the association before the event.</p>
+      </div>
+    </section>
+
+    <!-- 06 · PROJECTS -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="kicker" data-reveal><span class="kicker__num">06</span> Projects &amp; achievements</p>
+            <h2 id="projects-title" data-reveal>The work behind<br>the wonder.</h2>
+          </div>
+          <p class="section-head__intro" data-reveal>Observation becomes knowledge when it is recorded, checked and shared. These are the forms our projects will take — presented here as reserved slots, not claims of completed work.</p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project project--astrophoto" data-reveal>
+            <figure class="project__figure">
+              <img src="assets/img/project-astrophotography.jpg" width="1300" height="1600" loading="lazy" decoding="async"
+                   alt="The Orion Nebula in a Hubble mosaic: glowing clouds of gas and dust around a bright young cluster.">
+              <figcaption><span class="project__num">01</span> Astrophotography</figcaption>
+            </figure>
+            <p>Deep-sky imaging, lunar and planetary work, and the processing discipline behind a single frame.</p>
+            <p class="project__meta">Project slot · to be published</p>
+          </article>
+
+          <article class="project project--research" data-reveal>
+            <figure class="project__figure">
+              <img src="assets/img/project-research.jpg" width="1600" height="1000" loading="lazy" decoding="async"
+                   alt="ALMA radio antennas on the Chajnantor plateau at twilight, with the Magellanic Clouds above.">
+              <figcaption><span class="project__num">02</span> Student Research</figcaption>
+            </figure>
+            <p>Small, supervised investigations that let members work with real data and real uncertainty.</p>
+            <p class="project__meta">Project slot · to be published</p>
+          </article>
+
+          <article class="project project--collab" data-reveal>
+            <figure class="project__figure">
+              <img src="assets/img/project-collaboration.jpg" width="1600" height="1067" loading="lazy" decoding="async"
+                   alt="Telescope domes of La Silla clustered on a ridge below the Milky Way.">
+              <figcaption><span class="project__num">03</span> Collaborative Projects</figcaption>
+            </figure>
+            <p>Partnerships with observatories, departments and other student societies.</p>
+            <p class="project__meta">Project slot · to be published</p>
+          </article>
+        </div>
+
+        <p class="note" data-reveal>No projects or achievements are claimed on this page. The association's verified record will replace these slots.</p>
+      </div>
+    </section>
+
+    <!-- 07 · ROADMAP -->
+    <section class="section roadmap" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="roadmap__bg" aria-hidden="true">
+        <img src="assets/img/roadmap-paranal.jpg" width="1800" height="1013" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="container roadmap__inner">
+        <div class="roadmap__head">
+          <p class="kicker" data-reveal><span class="kicker__num">07</span> Roadmap</p>
+          <h2 id="roadmap-title" data-reveal>The year ahead.</h2>
+          <p class="roadmap__intro" data-reveal>Four phases, one direction: establish the association, observe regularly, build projects, then share the results.</p>
+        </div>
+
+        <ol class="phases">
+          <li class="phase" data-reveal>
+            <span class="phase__dot" aria-hidden="true"></span>
+            <p class="phase__index">Phase 01 · Term 01</p>
+            <h3>Establish</h3>
+            <p class="phase__desc">Form the founding team, open membership and set a regular meeting rhythm for the year.</p>
+            <ul class="phase__marks">
+              <li>Founding committee</li>
+              <li>Meeting schedule</li>
+            </ul>
+          </li>
+          <li class="phase" data-reveal>
+            <span class="phase__dot" aria-hidden="true"></span>
+            <p class="phase__index">Phase 02 · Term 02</p>
+            <h3>Observe</h3>
+            <p class="phase__desc">Run monthly night-sky sessions and train new members on telescopes and basic sky navigation.</p>
+            <ul class="phase__marks">
+              <li>Monthly observing night</li>
+              <li>Telescope induction</li>
+            </ul>
+          </li>
+          <li class="phase" data-reveal>
+            <span class="phase__dot" aria-hidden="true"></span>
+            <p class="phase__index">Phase 03 · Term 03</p>
+            <h3>Build</h3>
+            <p class="phase__desc">Launch working groups for astrophotography, data analysis and science outreach.</p>
+            <ul class="phase__marks">
+              <li>Three project groups</li>
+              <li>First public talk</li>
+            </ul>
+          </li>
+          <li class="phase" data-reveal>
+            <span class="phase__dot" aria-hidden="true"></span>
+            <p class="phase__index">Phase 04 · Ongoing</p>
+            <h3>Share</h3>
+            <p class="phase__desc">Present the year's work on campus, publish a short report and hand the programme to the next cohort.</p>
+            <ul class="phase__marks">
+              <li>Annual exhibition</li>
+              <li>Team handover</li>
+            </ul>
+          </li>
+        </ol>
+
+        <p class="note roadmap__note" data-reveal>Proposed sequence only. Terms, dates and milestones are placeholders until the association confirms its calendar.</p>
+      </div>
+    </section>
+
+    <!-- 08 · TEAM -->
+    <section class="section team" id="team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="team__head">
+          <div>
+            <p class="kicker" data-reveal><span class="kicker__num">08</span> Team</p>
+            <h2 id="team-title" data-reveal>The people<br>behind the lens.</h2>
+          </div>
+          <div class="team__head-note">
+            <p data-reveal>The association is run by students who organise observations, teach practical skills and keep the programme moving.</p>
+            <p class="note" data-reveal>Names, portraits and positions have not been supplied. These frames are reserved for the association's confirmed team.</p>
+          </div>
+        </div>
+
+        <div class="team-grid">
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 01">
+              <span class="member__num">01</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 02">
+              <span class="member__num">02</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 03">
+              <span class="member__num">03</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 04">
+              <span class="member__num">04</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 05">
+              <span class="member__num">05</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 06">
+              <span class="member__num">06</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+          <article class="member" data-reveal>
+            <div class="member__portrait" role="img" aria-label="Portrait placeholder for member 07">
+              <span class="member__num">07</span>
+              <span class="member__orbit" aria-hidden="true"></span>
+              <span class="member__orbit member__orbit--alt" aria-hidden="true"></span>
+              <span class="member__crosshair" aria-hidden="true"></span>
+              <span class="member__pending">Portrait pending</span>
+            </div>
+            <p class="member__name">Name to be confirmed</p>
+            <p class="member__role">Position &amp; area — to be confirmed</p>
+          </article>
+        </div>
+
+        <div class="team__collective" data-reveal>
+          <p class="team__collective-label">The wider membership</p>
+          <p class="team__collective-text">Every student with a question is part of the work. The association is a place to begin — not a qualification you need before you arrive.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · NEWS -->
+    <section class="section news" id="news" aria-labelledby="news-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="kicker" data-reveal><span class="kicker__num">09</span> News &amp; updates</p>
+            <h2 id="news-title" data-reveal>Latest from<br>the association.</h2>
+          </div>
+          <p class="section-head__intro" data-reveal>Announcements, observing notes and open calls will be posted here. Every entry below is a sample layout with placeholder dates — none of it is confirmed association news.</p>
+        </div>
+
+        <div class="news-grid">
+          <article class="news-card" data-reveal>
+            <figure class="news-card__figure">
+              <img src="assets/img/news-feature.jpg" width="1000" height="1300" loading="lazy" decoding="async"
+                   alt="The Pillars of Creation in infrared: three towering columns of interstellar dust and gas against a dense field of stars.">
+              <figcaption class="news-card__date"><span>Date</span> TBA</figcaption>
+            </figure>
+            <div class="news-card__body">
+              <p class="news-card__meta"><span>Workshop</span> Sample announcement</p>
+              <h3>Photographing the Pillars of Creation</h3>
+              <p>A sample workshop notice: camera settings, tracking and processing for the Eagle Nebula, with a practice session to follow.</p>
+            </div>
+            <p class="news-card__foot">Sample entry · details to be confirmed</p>
+          </article>
+
+          <article class="news-card" data-reveal>
+            <figure class="news-card__figure">
+              <img src="assets/img/news-andromeda.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                   alt="The Andromeda Galaxy in ultraviolet light, its spiral arms and bright core filling the frame.">
+              <figcaption class="news-card__date"><span>Date</span> TBA</figcaption>
+            </figure>
+            <div class="news-card__body">
+              <p class="news-card__meta"><span>Sky note</span> Sample entry</p>
+              <h3>Andromeda returns to the evening sky</h3>
+              <p>Our nearest large galaxy climbs higher after sunset. A short guide to finding it without a telescope will be added.</p>
+            </div>
+            <p class="news-card__foot">Sample entry · text to be supplied</p>
+          </article>
+
+          <article class="news-card" data-reveal>
+            <figure class="news-card__figure">
+              <img src="assets/img/news-jupiter.jpg" width="1000" height="750" loading="lazy" decoding="async"
+                   alt="Jupiter photographed by Hubble, showing its banded clouds and the Great Red Spot.">
+              <figcaption class="news-card__date"><span>Date</span> TBA</figcaption>
+            </figure>
+            <div class="news-card__body">
+              <p class="news-card__meta"><span>Observing</span> Sample entry</p>
+              <h3>Jupiter's restless atmosphere</h3>
+              <p>A sample observing note on the planet's bands and storms, and what a small telescope can reveal on a clear night.</p>
+            </div>
+            <p class="news-card__foot">Sample entry · text to be supplied</p>
+          </article>
+        </div>
+        <p class="note" data-reveal>Sample dispatches only, illustrated with reference astronomy imagery. Confirmed association news, dates and credits will replace them before the event.</p>
+      </div>
+    </section>
+
+    <!-- 09 · JOIN -->
+    <section class="join" id="join" aria-labelledby="join-title">
+      <div class="join__bg" aria-hidden="true">
+        <img src="assets/img/join-milkyway.jpg" width="2400" height="1030" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="join__scrim" aria-hidden="true"></div>
+      <div class="container join__inner">
+        <p class="kicker kicker--light" data-reveal><span class="kicker__num">10</span> Join the association</p>
+        <h2 id="join-title" data-reveal>Somewhere, something is waiting to be discovered.</h2>
+        <p class="join__lead" data-reveal>Join us. Look beyond the ordinary.</p>
+
+        <div class="join__details" data-reveal>
+          <div class="contact">
+            <p class="contact__label">Email</p>
+            <p class="contact__value is-placeholder">[ to be supplied ]</p>
+          </div>
+          <div class="contact">
+            <p class="contact__label">Social accounts</p>
+            <p class="contact__value is-placeholder">[ to be supplied ]</p>
+          </div>
+          <div class="contact">
+            <p class="contact__label">Membership</p>
+            <p class="contact__value is-placeholder">[ details to be supplied ]</p>
+          </div>
+        </div>
+        <p class="join__note" data-reveal>Meetings, observing nights and membership information will be announced by the association.</p>
+      </div>
+      <p class="join__credit">Milky Way · ESO / S. Brunier</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__identity">
+          <p class="footer__name">Astronomy Association</p>
+          <p class="footer__meta">[University name] · [Event name] · [Date]</p>
+        </div>
+        <nav class="footer__nav" aria-label="Footer">
+          <a href="#top">Back to top</a>
+          <a href="#about">About</a>
+          <a href="#join">Join</a>
+        </nav>
+      </div>
+
+      <details class="credits">
+        <summary>Image credits &amp; sources</summary>
+        <ul class="credits__list">
+          <li><span>Cosmic Cliffs, Carina Nebula</span> NASA, ESA, CSA, STScI — JWST/NIRCam. Public domain.</li>
+          <li><span>VLT laser guide star</span> ESO / H. H. Heyer — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>Astro camp, Kosovo</span> Astroclubkosova — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>Crab Nebula</span> NASA, ESA, J. Hester &amp; A. Loll (ASU). Public domain.</li>
+          <li><span>Saturn during equinox</span> NASA / JPL / Space Science Institute. Public domain.</li>
+          <li><span>Hubble Ultra Deep Field</span> NASA, ESA, S. Beckwith (STScI) &amp; the HUDF Team; edit by Noodle snacks. Public domain.</li>
+          <li><span>Kitt Peak visitor telescope</span> KPNO/NOIRLab/NSF/AURA/P. Marenfeld — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>VLT platform tour</span> ESO / S. Troncoso — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>VLT unit telescope interior</span> Luxy Images / ESO — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>ESO Supernova planetarium</span> ESO / P. Horálek — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>Total solar eclipse, 2017</span> NASA / Aubrey Gemignani. Public domain.</li>
+          <li><span>Orion Nebula mosaic</span> NASA, ESA, M. Robberto (STScI/ESA) &amp; the Hubble Orion Treasury Team. Public domain.</li>
+          <li><span>ALMA at twilight</span> ESO / C. Malin — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>La Silla telescope domes</span> ESO / Y. Beletsky — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>Pillars of Creation</span> NASA, ESA, CSA, STScI; J. DePasquale, A. M. Koekemoer, A. Pagan. Public domain.</li>
+          <li><span>Andromeda Galaxy</span> NASA / JPL-Caltech (GALEX). Public domain.</li>
+          <li><span>Jupiter</span> NASA, ESA, A. Simon (GSFC). Public domain.</li>
+          <li><span>Milky Way panorama</span> ESO / S. Brunier — CC BY 4.0, via Wikimedia Commons.</li>
+          <li><span>Cerro Paranal at twilight</span> ESO / C. Malin — CC BY 4.0, via Wikimedia Commons.</li>
+        </ul>
+        <p class="credits__note">Images are used for a non-commercial university presentation. Placeholder content is marked throughout and must be replaced with verified association information before public display.</p>
+      </details>
+
+      <div class="footer__bottom">
+        <p>Look up. Think deeper. Explore further.</p>
+        <p>Presentation edition · <span class="is-placeholder">[year]</span></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
